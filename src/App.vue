@@ -44,6 +44,7 @@ export default {
       display: { download: true, search: false },
       uris: {
         ytd_url: helper.generateUrl("/apps/ncdownloader/ytdl/new"),
+        spotdl_url: helper.generateUrl("/apps/ncdownloader/spotdl/new"),
         aria2_url: helper.generateUrl("/apps/ncdownloader/new"),
         search_url: helper.generateUrl("/apps/ncdownloader/search"),
         upload_url: helper.generateUrl("/apps/ncdownloader/upload"),
@@ -68,6 +69,11 @@ export default {
         if (formData["select-value-extension"] !== "defaultext") {
           formData["extension"] = formData["select-value-extension"];
         }
+        message = helper.t("Download task started!");
+        helper.pollingYtdl();
+        helper.setContentTableType("ytdl-downloads");
+      } else if (formData.type === "spotdl") {
+        formData["format"] = formData["select-value-spotdl-format"] || "mp3";
         message = helper.t("Download task started!");
         helper.pollingYtdl();
         helper.setContentTableType("ytdl-downloads");
@@ -148,7 +154,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import "css/variables.scss";
+@use "css/variables.scss" as *;
 
 #app-content-wrapper {
   .ncdownloader-form-wrapper {

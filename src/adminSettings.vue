@@ -12,7 +12,7 @@
     path="/apps/ncdownloader/admin/aria2/save" :validOptions="validOptions">
     <template #save>Save Settings</template>
   </customOptions>
-  <systemInfo :aria2Version="aria2Version" :ytdVersion="ytdVersion" />
+  <systemInfo :aria2Version="aria2Version" :ytdVersion="ytdVersion" :spotdlVersion="spotdlVersion" />
 </template>
 <script>
 import customOptions from "./components/customOptions";
@@ -32,6 +32,7 @@ export default {
       pStatus: false,
       aria2Version: "",
       ytdVersion: "",
+      spotdlVersion: "",
     };
   },
   components: {
@@ -90,6 +91,7 @@ export default {
       this.pStatus = helper.str2Boolean(data["disallow_aria2_settings"]);
       this.aria2Version = data["aria2_version"];
       this.ytdVersion = data["ytdl_version"];
+      this.spotdlVersion = data["spotdl_version"];
       this.options = options;
     } catch (e) {
       helper.error(e);

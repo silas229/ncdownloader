@@ -41,6 +41,7 @@ class Admin implements ISettings
 			"path" => "/apps/ncdownloader/admin/save",
 			"aria2_version" => Helper::getAria2Version(),
 			"ytdl_version" => Helper::getYtdlVersion(),
+			"spotdl_version" => Helper::getSpotdlVersion(),
 		];
 		$parameters = [
 			'settings' => $settings,

@@ -14,6 +14,12 @@
         Youtube-dl
       </div>
       <div
+        class="spotdl-link option-buttons"
+        @click.prevent="whichType('spotdl', $event)"
+      >
+        SpotDL
+      </div>
+      <div
         class="search-torrents option-buttons"
         @click.prevent="whichType('search', $event)"
       >
@@ -37,6 +43,16 @@
                 <option id="vorbis" value="vorbis">vorbis</option>
                 <option id="opus" value="opus">opus</option>
               </optgroup>
+            </select>
+          </div>
+          <div v-if="spotdlCheckboxes" id="select-value-spotdl-format-container">
+            <select :value="selectedSpotdlFormat" id="select-value-spotdl-format">
+              <option value="mp3">mp3</option>
+              <option value="m4a">m4a</option>
+              <option value="opus">opus</option>
+              <option value="ogg">ogg</option>
+              <option value="flac">flac</option>
+              <option value="wav">wav</option>
             </select>
           </div>
           <actionButton className="download-button" @clicked="download"></actionButton>
@@ -74,11 +90,13 @@ export default {
       dlPath: this.settings.settings.ncd_downloader_dir,
       inputType: "download",
       checkboxes: false,
+      spotdlCheckboxes: false,
       downloadType: "aria2",
       placeholder: t("ncdownloader", "Paste your http/magnet link here"),
       searchLabel: t("ncdownloader", "Search Torrents"),
       searchOptions: this.search_sites ? this.search_sites : this.noOptions(),
       selectedExt: "defaultext",
+      selectedSpotdlFormat: "mp3",
     };
   },
   components: {
@@ -104,10 +122,14 @@ export default {
       } else if (type === "ytdl") {
         this.placeholder = t("ncdownloader", "Paste your video link here");
         this.path = this.uris.ytd_url;
+      } else if (type === "spotdl") {
+        this.placeholder = t("ncdownloader", "Paste your Spotify/YouTube link here");
+        this.path = this.uris.spotdl_url;
       } else {
         this.path = this.uris.search_url;
       }
-      this.checkboxes = type === "ytdl" ? true : false;
+      this.checkboxes = type === "ytdl";
+      this.spotdlCheckboxes = type === "spotdl";
       this.inputType = type === "search" ? "search" : "download";
     },
     download(event) {
@@ -139,7 +161,7 @@ export default {
 };
 </script>
 <style lang="scss">
-@import "../css/variables.scss";
+@use "../css/variables.scss" as *;
 
 #nc-vue-unified-form {
   display: flex;
@@ -221,12 +243,16 @@ export default {
   .ytdl-link {
     background-color: #b8b8ca;
   }
+  .spotdl-link {
+    background-color: #c4c4d9;
+  }
   .search-torrents {
     background-color: #d0d0e0;
   }
 
   .search-torrents,
   .ytdl-link,
+  .spotdl-link,
   .magnet-link,
   .choose-file {
     color: #181616;

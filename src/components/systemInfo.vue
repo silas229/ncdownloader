@@ -17,6 +17,11 @@
                         }}</actionButton>
                 </div>
             </div>
+            <div class="system-info-item">
+                <div class="system-info-item-label">SpotDL Version: </div>
+                <div class="system-info-item-value"><span class="version">{{ spotdlVer }}</span>
+                </div>
+            </div>
         </div>
     </div>
 </template>
@@ -55,7 +60,14 @@ export default {
             },
             set(value) {
                 this.$props.ytdVersion = value
-                //this.$emit("update:ytdVersion", value)
+            }
+        },
+        spotdlVer: {
+            get() {
+                return this.$props.spotdlVersion
+            },
+            set(value) {
+                this.$props.spotdlVersion = value
             }
         }
     },
@@ -107,6 +119,10 @@ export default {
             default: ""
         },
         ytdVersion: {
+            type: String,
+            default: ""
+        },
+        spotdlVersion: {
             type: String,
             default: ""
         },

@@ -491,6 +491,14 @@ public static function getLocalFolder(string $path): string
         return $config;
     }
 
+    public static function getSpotdlConfig(): array
+    {
+        return [
+            'binary' => self::getAdminSettings("ncd_spotdl_binary"),
+            'downloadDir' => Helper::getRealDownloadDir(),
+        ];
+    }
+
     public static function getAria2Config($uid = null): array
     {
         $options = [];
@@ -597,6 +605,12 @@ public static function getLocalFolder(string $path): string
         return $ytdl->version();
     }
 
+    public static function getSpotdlVersion(): ?string
+    {
+        $spotdl = self::query(\OCA\NCDownloader\Spotdl\Spotdl::class);
+        return $spotdl->version();
+    }
+
     public static function getAdminOptions($data)
     {
         $options = [
@@ -633,6 +647,13 @@ public static function getLocalFolder(string $path): string
                 "id" => "ncd_aria2_binary",
                 "value" => $data['ncd_aria2_binary'] ?? "",
                 "placeholder" => $data['ncd_aria2_binary'] ?? "/usr/bin/aria2c",
+                "path" => $data['path'],
+            ],
+            [
+                "label" => "SpotDL binary",
+                "id" => "ncd_spotdl_binary",
+                "value" => $data['ncd_spotdl_binary'] ?? "",
+                "placeholder" => $data['ncd_spotdl_binary'] ?? "/usr/bin/spotdl",
                 "path" => $data['path'],
             ]
         ];

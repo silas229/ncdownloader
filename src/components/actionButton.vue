@@ -1,5 +1,5 @@
 <template>
-  <button ref="button" class="button-vue" :class="className" v-if="loading ^ 1" @click.prevent="handler">
+  <button ref="button" class="button-vue btn" :class="className" v-if="loading ^ 1" @click.prevent="handler">
     <slot>Download</slot>
   </button>
   <button class="bs-spinner" v-if="loading">
@@ -43,7 +43,6 @@ export default {
 @import "../css/btn.scss";
 
 .button-vue {
-  @extend .btn;
   @include button-variant(#212529,#212529, #fff);
   border-radius: 0em;
 }

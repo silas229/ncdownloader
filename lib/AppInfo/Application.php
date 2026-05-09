@@ -6,6 +6,7 @@ use OCA\NCDownloader\Aria2\Aria2;
 use OCA\NCDownloader\Http\Client;
 use OCA\NCDownloader\Tools\Helper;
 use OCA\NCDownloader\Db\Settings;
+use OCA\NCDownloader\Spotdl\Spotdl;
 use OCA\NCDownloader\Ytdl\Ytdl;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootstrap;
@@ -58,6 +59,10 @@ class Application extends App implements IBootstrap
         $context->registerService(Ytdl::class, function (ContainerInterface $c) use ($uid) {
             $config = Helper::getYtdlConfig($uid);
             return new Ytdl($config);
+        });
+        $context->registerService(Spotdl::class, function (ContainerInterface $c) {
+            $config = Helper::getSpotdlConfig();
+            return new Spotdl($config);
         });
 
         $context->registerService(Settings::class, function (ContainerInterface $c) use ($uid) {
